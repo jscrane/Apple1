@@ -1,14 +1,13 @@
 #include <Arduino.h>
 
 #include <machine.h>
-#include <serial_dsp.h>
-#include "terminal_disp.h"
+#include "terminal_dsp.h"
 
-void terminal_disp::status(const char *s) {
+void terminal_dsp::status(const char *s) {
 	_p.println(s);
 }
 
-void terminal_disp::write(uint8_t b) {
+void terminal_dsp::write(uint8_t b) {
 	char c = (char)b;
 	switch(c) {
 	case '_':
