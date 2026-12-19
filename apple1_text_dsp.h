@@ -1,7 +1,7 @@
 #pragma once
 
 #include <machine.h>
-#include "text_dsp.h"
+#include <text_dsp.h>
 
 // Apple-1 text screen: 24x40, blinking '@' cursor (wrap it in an apple1_dsp)
 class apple1_text_dsp: public text_dsp<24, 40> {
