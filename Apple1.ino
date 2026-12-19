@@ -9,8 +9,6 @@
 #include <display.h>
 
 #include "io.h"
-#include "screen_disp.h"
-#include "terminal_disp.h"
 #include "config.h"
 
 #if defined(KRUSADER)
@@ -31,10 +29,12 @@ ram<> pages[RAM_PAGES];
 flash_device tape("Tape");
 
 #if defined(USE_HOST_DISPLAY)
+#include "terminal_disp.h"
 terminal_disp dsp(Serial);
 #else
+#include "apple1_text_dsp.h"
 Display display;
-screen_disp dsp(display);
+apple1_text_dsp dsp(display, FG_COLOUR, BG_COLOUR, ORIENT);
 #endif
 
 Memory memory;
