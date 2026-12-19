@@ -10,6 +10,7 @@
 
 #include "io.h"
 #include "config.h"
+#include "apple1_dsp.h"
 
 #if defined(KRUSADER)
 #include "roms/krusader6502.h"
@@ -29,13 +30,14 @@ ram<> pages[RAM_PAGES];
 flash_device tape("Tape");
 
 #if defined(USE_HOST_DISPLAY)
-#include "terminal_dsp.h"
-terminal_dsp dsp(Serial);
+#include <hw_serial_dsp.h>
+hw_serial_dsp text(Serial);
 #else
 #include "apple1_text_dsp.h"
 Display display;
-apple1_text_dsp dsp(display, FG_COLOUR, BG_COLOUR, ORIENT);
+apple1_text_dsp text(display, FG_COLOUR, BG_COLOUR, ORIENT);
 #endif
+apple1_dsp dsp(text);
 
 Memory memory;
 r6502 cpu(memory);
